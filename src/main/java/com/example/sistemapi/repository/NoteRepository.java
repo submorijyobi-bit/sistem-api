@@ -1,0 +1,21 @@
+package com.example.sistemapi.repository;
+
+import com.example.sistemapi.dto.Note;
+import com.example.sistemapi.mapper.NoteMapper;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public class NoteRepository {
+
+    private final NoteMapper noteMapper;
+
+    public NoteRepository(NoteMapper noteMapper) {
+        this.noteMapper = noteMapper;
+    }
+
+    public List<Note> findAll() {
+        return noteMapper.findAll();
+    }
+}
