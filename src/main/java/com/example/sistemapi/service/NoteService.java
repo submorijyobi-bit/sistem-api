@@ -18,4 +18,9 @@ public class NoteService {
     public List<Note> findAll() {
         return noteRepository.findAll();
     }
+
+    public Note saveNote(Note note){
+        noteRepository.insertNote(note);
+        return note;
+    }
 }
