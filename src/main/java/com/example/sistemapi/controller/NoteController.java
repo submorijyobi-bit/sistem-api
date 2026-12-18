@@ -33,10 +33,17 @@ public class NoteController {
         URI location = uriBuilder.path("/api/notes/{id}")
                 .buildAndExpand(createdNote.getId()).toUri();
 
-        HttpHeaders headers = new HttpHeaders();
-        headers.setLocation(location);
+//        HttpHeaders headers = new HttpHeaders();
+//        headers.setLocation(location);
+//
+//        return new ResponseEntity<>(createdNote, headers, HttpStatus.CREATED);
 
-        return new ResponseEntity<>(createdNote, headers, HttpStatus.CREATED);
+        return ResponseEntity.created(location).body(createdNote);
+    }
+    @GetMapping("/{id}")
+    public ResponseEntity<Note> findById(@PathVariable long id) {
+        Note note = noteService.findById(id);
 
+        return ResponseEntity.ok(note);
     }
 }

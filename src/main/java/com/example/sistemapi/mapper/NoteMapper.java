@@ -17,4 +17,6 @@ public interface NoteMapper {
     @Options(useGeneratedKeys = true, keyProperty = "id,createdAt", keyColumn = "id,created_at")
     int insert(Note note);
 
+    @Select("SELECT id, title, content, created_at FROM notes WHERE id = #{id}")
+    Note findById(long id);
 }
